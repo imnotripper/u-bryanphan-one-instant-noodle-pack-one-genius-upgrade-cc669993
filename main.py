@@ -15,6 +15,11 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
+    # Verify what was actually written: read it back and require the
+    # exact bytes (single line, exact character count, UTF-8).
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == ENTRY + "\n", "written entry does not match ENTRY"
     print(ENTRY)
 
 
